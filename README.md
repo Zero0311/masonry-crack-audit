@@ -5,7 +5,7 @@ whether such a model is useful for **seismic damage assessment**: does ImageNet 
 how does performance scale with the **size** and **diversity** of the labelled data, which class is the
 bottleneck, and what happens on **wall appearances the model has never seen**?
 
-<p align="center"><img src="figures/fig_results.png" width="100%"></p>
+<p align="center"><img src="fig_results.png" width="100%"></p>
 
 ## Results at a glance
 
@@ -108,7 +108,7 @@ for every seed, which confirms that the pipeline is deterministic.
 
 ### Error analysis (Grad-CAM, seed 0, full data)
 
-<p align="center"><img src="figures/fig_gradcam.png" width="80%"></p>
+<p align="center"><img src="fig_gradcam.png" width="80%"></p>
 
 On the held-out test set: 156 cracks detected, 43 missed, 61 false alarms, 7,327 correct no-crack tiles.
 False alarms concentrate on stains, colour changes and shadows; misses are thin or low-contrast cracks.
@@ -128,17 +128,19 @@ False alarms concentrate on stains, colour changes and shadows; misses are thin 
 ## Reproduce
 
 Open `masonry_crack_audit.ipynb` in Google Colab with a GPU runtime and choose **Run all**. It downloads the
-dataset (382 MB, MD5-checked) and writes `results/` and `figures/`. The main run (E1–E4 and Grad-CAM) took
+dataset (382 MB, MD5-checked) and writes all results and figures. The main run (E1–E4 and Grad-CAM) took
 **25 minutes on an NVIDIA L4**. `e5_cracks_vs_background.ipynb` runs E5 with the same pipeline.
 
 ```
 masonry_crack_audit.ipynb        E1–E4 + Grad-CAM, executed with outputs
 e5_cracks_vs_background.ipynb    E5, executed with outputs
-results/results.json             every run: config, seed, all metrics
-results/results_balance.json     E5 runs
-results/results_table.md         summary tables (mean, std)
-figures/                         result plots and Grad-CAM
+results.json                     every run: config, seed, all metrics
+results_balance.json             E5 runs
+results_raw.json                 per-run log written during training
+results_table.md                 summary tables (mean, std)
+fig_results.png, fig_gradcam.png result plots and Grad-CAM
 ```
+(Re-running the notebook writes these into `results/` and `figures/` subfolders.)
 
 ## Citation for the data
 
